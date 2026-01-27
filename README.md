@@ -1,90 +1,196 @@
-Business Problem Statement
-----------------------------
+📌 Project Overview
 
-Objective: 
-    - Predict house prices based on property features to assist buyers, sellers, and real-estate companies in pricing decisions.
+    This project builds an end-to-end Machine Learning system to predict house prices based on property features such as area, number of bedrooms, bathrooms, location, and property age.
+    The system follows industry-standard ML workflow, from data exploration to deployment, with emphasis on interpretability, evaluation, and reliability.
 
-Business Value:
-    - Prevent under/over-pricing
-    - Faster decision-making
-    - Data-driven valuation
+💼 Business Problem
 
-# House Price Prediction – Machine Learning System
+    - Real estate pricing is influenced by multiple factors, and incorrect pricing can lead to:
+    - Loss of potential buyers (overpricing)
+    - Financial loss (underpricing)
+    - Poor decision-making for investors and sellers
 
-## 📌 Project Overview
-This project builds an end-to-end machine learning system to predict
-house prices based on property features. The goal is to demonstrate
-a complete ML workflow from data understanding to deployment readiness.
+Objective:
+    Develop a predictive model that estimates house prices accurately and reliably to support data-driven real estate decisions.
 
-## 📊 Dataset
-- Source: Provided house price dataset
-- Rows: 300
-- Columns: 5
-- Target Variable: Price
+📊 Dataset Description
 
-## Project Roadmap
+    Source: CSV dataset (house_prices.csv)
+    Target Variable: Price
 
-- Week 1: Exploratory Data Analysis (EDA) ✅
-- Week 2: Feature Engineering
-- Week 3: Model Training
-- Week 4: Model Evaluation
-- Week 5: Model Deployment (Flask)
-- Week 6: Testing & Final Cleanup
+    Features include:
 
-## 🧠 Week 1 Progress
-- Dataset exploration and understanding
-- Data quality checks and missing value handling
-- Exploratory Data Analysis (EDA)
-- Business insights extraction
-- Machine learning best practices (data leakage prevention)
+        - Area (square feet)
+        - Bedrooms
+        - Bathrooms
+        - Location
+        - Property Age
 
-## 🛠️ Tools & Technologies
-- Python
-- Pandas, NumPy
-- Matplotlib, Seaborn
-- Scikit-learn
-- VS Code
+    Data Characteristics:
 
-## 📁 Project Structure
+    - Mix of numerical and categorical features
+    - Missing values handled using statistical imputation
+    - Presence of outliers in price distribution
 
+🔄 ML Workflow
+
+    - Data loading & validation
+    - Exploratory Data Analysis (EDA)
+    - Data preprocessing
+    - Feature engineering
+    - Train–test split
+    - Model training
+    - Model evaluation
+    - Model selection
+    - Model saving with metadata
+    - Deployment via Flask web app
+    - Testing & validation
+
+🧠 Feature Engineering
+
+The following engineered features were created to enhance predictive performance:
+
+    - Price per square foot
+    - Property age buckets (new / mid / old)
+    - Location encoding
+    - Interaction features (e.g., Area × Bedrooms)
+    - Feature engineering logic is implemented in:
+    
+         src/data_preprocessing.py
+
+🤖 Model Comparison
+
+The following models were trained and compared:
+
+     Model	                                                        Description
+Linear Regression	                                               Baseline model
+Random Forest Regressor	                                        Non-linear ensemble model
+Gradient Boosting Regressor	                                     Boosted tree-based model
+
+Purpose of baseline:
+    To establish a performance reference and justify the use of more complex models.
+
+📐 Evaluation Metrics
+
+Models were evaluated using:
+
+    - MAE (Mean Absolute Error)
+    - RMSE (Root Mean Squared Error)
+    - R² Score
+    - Cross-Validation Score
+
+    Evaluation logic is implemented in:
+
+        src/model_evaluation.py
+
+
+Train vs Test performance was analyzed to check for overfitting.
+
+🔍 Feature Importance & Explainability
+
+Random Forest feature importance was used to identify key drivers of price.
+
+SHAP values (bonus) were explored for model explainability.
+
+Key Insights:
+
+Area is the most influential feature.
+
+Location significantly affects pricing.
+
+Bathrooms often contribute more to price than bedrooms.
+
+Business Meaning:
+Buyers value space and location more than sheer room count.
+
+🚀 Deployment Guide
+
+The trained model is deployed using Flask.
+
+Run the app:
+python app/app.py
+
+
+App runs locally at:
+
+http://127.0.0.1:5000
+
+🔌 API Usage (Web App)
+
+Inputs:
+
+Area
+
+Bedrooms
+
+Bathrooms
+
+Location
+
+Property Age
+
+Output:
+
+Predicted house price
+
+Includes:
+
+Input validation
+
+Missing value handling
+
+Out-of-range checks
+
+🧪 Testing
+
+Basic tests implemented using pytest to validate:
+
+Data preprocessing
+
+Prediction pipeline
+
+Invalid input handling
+
+Model loading
+
+All tests pass successfully.
+
+⚠️ Limitations
+
+Dataset size is limited
+
+Location encoding is simplified
+
+External market factors (interest rates, demand) not included
+
+Model trained on static historical data
+
+🔮 Future Improvements
+
+Add real-time market data
+
+Use advanced encodings for location
+
+Hyperparameter tuning
+
+Deploy using Docker / cloud services
+
+Add user authentication for the web app
+
+📁 Project Structure
 internship-task-4-house-price-ml-system/
 │
-├── app/                                Flask application files for model deployment
-│   ├── app.py
-│   └── templates/
-│       └── index.html
-│
-├── data/                               Raw and processed datasets
-│   ├── raw/
-│   │   └── house_prices.csv
-│   └── processed/
-│
+├── app/                # Flask web application
+├── data/
+│   └── raw/            # Raw dataset
 ├── docs/
-│   └── screenshots/                    Visual outputs and analysis results
-│       ├── Before.png
-│       ├── After.png
-│       ├── area_vs_price.png
-│       ├── bathrooms_vs_price.png
-│       ├── bedrooms_vs_price.png
-│       ├── correlation_heatmap.png
-│       ├── Dataset Overview and Description.png
-│       ├── outlier_price_detection.png
-│       └── price_distribution.png
-│
-├── models/                              Saved trained models
-│
-├── notebooks/                           Data analysis and experimentation scripts
-│   ├── 01_eda.py
-│   ├── 02_feature_engineering.py
-│   └── 03_modeling.py
-│
-├── src/                                 Core pipeline scripts for preprocessing, training, and inference
-│   ├── data_preprocessing.py
-│   ├── model_training.py
-│   ├── model_evaluation.py
-│   └── model_inference.py
-│
-├── tests/                               Unit and integration tests
-│
-├── README.md                            Project documentation
-└── requirements.txt                     Python dependencies
+│   └── screenshots/   # EDA & result visuals
+├── models/             # Saved trained models
+├── notebooks/          # Experimentation & analysis
+├── src/                # Core ML logic
+├── tests/              # Unit tests
+└── README.md
+
+🏁 Final Note
+
+This project demonstrates end-to-end ML system design, not just model training, with focus on engineering practices, evaluation, explainability, and deployment.

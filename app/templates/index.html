@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+</head>
+<body>
+    <h2>🏠 House Price Prediction</h2>
+
+    <form method="POST">
+        <label>Area (sq ft):</label><br>
+        <input type="number" name="area" required><br><br>
+
+        <label>Bedrooms:</label><br>
+        <input type="number" name="bedrooms" required><br><br>
+
+        <label>Bathrooms:</label><br>
+        <input type="number" name="bathrooms" required><br><br>
+
+        <label>Age (years):</label><br>
+        <input type="number" name="age" required><br><br>
+
+        <label>Location:</label><br>
+        <input type="text" name="location" placeholder="Bangalore" required><br><br>
+
+        <button type="submit">Predict Price</button>
+    </form>
+
+    {% if error_msg %}
+        <p style="color:red;">{{ error_msg }}</p>
+    {% endif %}
+
+    {% if predicted_price %}
+        <h3>💰 Predicted Price: ₹ {{ predicted_price }}</h3>
+    {% endif %}
+</body>
+</html>

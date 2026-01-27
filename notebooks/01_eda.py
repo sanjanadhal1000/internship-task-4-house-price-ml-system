@@ -53,7 +53,7 @@ import seaborn as sns
 # -----------------------------
 # DATA LOADING
 # -----------------------------
-DATA_PATH = "data/raw/house_prices.csv"
+DATA_PATH = "../data/raw/house_prices.csv"
 df = pd.read_csv(DATA_PATH)
 
 # Normalize column names (best practice)
