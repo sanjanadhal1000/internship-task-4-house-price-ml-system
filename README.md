@@ -62,10 +62,10 @@ The following engineered features were created to enhance predictive performance
 
 The following models were trained and compared:
 
-     Model	                                                        Description
-Linear Regression	                                               Baseline model
-Random Forest Regressor	                                        Non-linear ensemble model
-Gradient Boosting Regressor	                                     Boosted tree-based model
+    
+Linear Regression: Baseline model
+Random Forest Regressor: Non-linear ensemble model
+Gradient Boosting Regressor: Boosted tree-based model
 
 Purpose of baseline:
     To establish a performance reference and justify the use of more complex models.
