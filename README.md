@@ -178,7 +178,7 @@ Deploy using Docker / cloud services
 Add user authentication for the web app
 
 📁 Project Structure
-internship-task-4-house-price-ml-system/
+House-price-ml-system/
 │
 ├── app/                # Flask web application
 ├── data/
